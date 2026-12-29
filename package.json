@@ -1,0 +1,47 @@
+{
+  "name": "dsh-lazy-mcp",
+  "version": "0.4.4",
+  "type": "module",
+  "description": "Lazy-loading MCP gateway for DeepSeek Harness: no MCP server starts at boot; a server connects on first use and is dropped after an idle timeout. Bridges MCP tools and resources, and shows live server state in the Web UI.",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh",
+    "mcp",
+    "model-context-protocol",
+    "lazy-loading",
+    "gateway"
+  ],
+  "license": "MIT",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/",
+    "cordis.patch.yml",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.1.6"
+  },
+  "scripts": {
+    "check": "node --check lib/index.js && node --check lib/panel.js && node --check lib/client.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.0.0"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  }
+}
